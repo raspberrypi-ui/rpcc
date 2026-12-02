@@ -117,9 +117,10 @@ static unsigned long get_mem (void)
     guint64 mem = 0;
     int i, n;
     unsigned char b[4];
+    FILE *fp;
 
     // check Pi first
-    FILE *fp = fopen ("/proc/device-tree/chosen/rpi-sdram-size-gbit", "rb");
+    fp = fopen ("/proc/device-tree/chosen/rpi-sdram-size-gbit", "rb");
     if (fp)
     {
         if (fread (b, 1, 4, fp) == 4)
@@ -128,6 +129,37 @@ static unsigned long get_mem (void)
         }
         fclose (fp);
         if (mem) return mem * 128L;
+    }
+
+    // check board code
+    fp = fopen ("/proc/device-tree/system/linux,revision", "rb");
+    if (fp)
+    {
+        if (fread (b, 1, 4, fp) == 4)
+        {
+            if (b[1] & 0x80)
+            {
+                n = (b[1] & 0x7F) >> 4;
+                switch (n)
+                {
+                    case 6  : mem += 8192;
+                    case 5  : mem += 4096;
+                    case 4  : mem += 2048;
+                    case 3  : mem += 1024;
+                    case 2  : mem += 512;
+                    case 1  : mem += 256;
+                    case 0  : mem += 256;
+                    default : break;
+                }
+            }
+            else
+            {
+                if ((b[3] >= 0x0D && b[3] <= 0x11) || (b[3] >= 0x13 && b[3] <= 0x14)) mem = 512;
+                else if (b[3] != 0x15) mem = 256;
+            }
+        }
+        fclose (fp);
+        if (mem) return mem;
     }
 
     // fail - try udev for PC
