@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: rpcc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-02 17:29+0900\n"
-"PO-Revision-Date: 2025-10-02 17:54+0900\n"
+"POT-Creation-Date: 2027-01-02 00:10+0900\n"
+"PO-Revision-Date: 2027-01-02 00:11+0900\n"
 "Last-Translator: Akira Ouchi <akkiesoft@marokun.net>\n"
 "Language-Team: \n"
 "Language: ja\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.6\n"
 
-#: src/rpcc.c:268
+#: src/rpcc.c:306
 msgid ""
 "The changes you have made require the Raspberry Pi to be rebooted to take "
 "effect.\n"
@@ -29,18 +29,33 @@ msgstr ""
 "\n"
 "今すぐ再起動しますか？ "
 
-#: src/rpcc.c:271
+#: src/rpcc.c:309
 msgid "_No"
 msgstr "いいえ(_N)"
 
-#: src/rpcc.c:276
+#: src/rpcc.c:314
 msgid "_Yes"
 msgstr "はい(_Y)"
 
 #. show wait message
-#: src/rpcc.c:521
+#: src/rpcc.c:609
 msgid "Loading configuration - please wait..."
 msgstr "構成を読み込んでいます。少々お待ちください……"
+
+#: src/about.c:325
+#, c-format
+msgid "%lu GB"
+msgstr "%lu GB"
+
+#: src/about.c:327
+#, c-format
+msgid "%lu MB"
+msgstr "%lu MB"
+
+#: src/about.c:368
+msgctxt "tab"
+msgid "About"
+msgstr "概要"
 
 #: data/rpcc.ui:8 data/rpcc.ui:153 data/rpcc.desktop.in:3
 msgid "Control Centre"
@@ -57,6 +72,56 @@ msgstr "キャンセル(_C)"
 #: data/rpcc.ui:130
 msgid "_OK"
 msgstr "_OK"
+
+#: data/about.ui:18
+msgid "<b>Hardware</b>"
+msgstr "<b>ハードウェア</b>"
+
+#: data/about.ui:36
+msgid "Platform:"
+msgstr "プラットフォーム:"
+
+#: data/about.ui:48 data/about.ui:84 data/about.ui:120 data/about.ui:171
+#: data/about.ui:207 data/about.ui:243 data/about.ui:279 data/about.ui:315
+#: data/about.ui:351
+msgid "not available"
+msgstr "利用不可"
+
+#: data/about.ui:72
+msgid "Memory:"
+msgstr "メモリ:"
+
+#: data/about.ui:108
+msgid "Hardware ID:"
+msgstr "ハードウェア ID:"
+
+#: data/about.ui:141
+msgid "<b>Software</b>"
+msgstr "<b>ソフトウェア</b>"
+
+#: data/about.ui:159
+msgid "Debian Version:"
+msgstr "Debian バージョン:"
+
+#: data/about.ui:195
+msgid "Kernel Version:"
+msgstr "カーネルバージョン:"
+
+#: data/about.ui:231
+msgid "Architecture:"
+msgstr "アーキテクチャ:"
+
+#: data/about.ui:267
+msgid "Image Version:"
+msgstr "イメージバージョン:"
+
+#: data/about.ui:303
+msgid "Last Update On:"
+msgstr "最終更新日:"
+
+#: data/about.ui:339
+msgid "Last Update By:"
+msgstr "最終更新元:"
 
 #: data/rpcc.desktop.in:7
 msgid "Configure Raspberry Pi Desktop"
